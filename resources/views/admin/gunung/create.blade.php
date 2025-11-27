@@ -2,103 +2,125 @@
 <html>
 <head>
     <title>Tambah Gunung</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            margin: 25px;
         }
         label {
             display: block;
-            margin-top: 10px;
+            margin-top: 15px;
             font-weight: bold;
         }
         input[type="text"],
         textarea {
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             padding: 8px;
+            margin-top: 5px;
             box-sizing: border-box;
         }
         input[type="file"] {
             margin-top: 5px;
         }
         .button-group {
-            margin-top: 20px;
+            margin-top: 25px;
         }
-        .button-group button,
-        .button-group a button {
+        .button-group button {
             padding: 10px 20px;
             font-size: 16px;
             margin-right: 10px;
+            cursor: pointer;
+        }
+        .preview-img {
+            margin-top: 5px;
+            width: 150px;
+            border-radius: 8px;
         }
     </style>
 </head>
+
 <body>
-    <h2>Tambah Gunung</h2>
 
-    @if ($errors->any())
-        <div style="color:red;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+<h2>Tambah Gunung</h2>
 
-    <form action="{{ route('admin.gunung.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
+{{-- ERROR VALIDATION --}}
+@if ($errors->any())
+    <div style="color:red; margin-bottom:15px;">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
-        <label>Nama Gunung:</label>
-        <input type="text" name="nama_gunung" value="{{ old('nama_gunung') }}" required>
+<form action="{{ route('admin.gunung.store') }}" method="POST" enctype="multipart/form-data">
+    @csrf
 
-        <label>Deskripsi:</label>
-        <textarea name="deskripsi" rows="4" required>{{ old('deskripsi') }}</textarea>
+    {{-- NAMA --}}
+    <label>Nama Gunung:</label>
+    <input type="text" name="nama_gunung" value="{{ old('nama_gunung') }}" required>
 
-        <label>Tips Pendakian:</label>
-        <textarea name="tips" rows="3" required>{{ old('tips') }}</textarea>
+    {{-- DESKRIPSI --}}
+    <label>Deskripsi:</label>
+    <textarea name="deskripsi" rows="4" required>{{ old('deskripsi') }}</textarea>
 
-        <label>Cuaca (opsional):</label>
-        <input type="text" name="cuaca" value="{{ old('cuaca') }}">
+    {{-- TIPS --}}
+    <label>Tips Pendakian:</label>
+    <textarea name="tips" rows="3" required>{{ old('tips') }}</textarea>
 
-        <label>Estimasi Waktu Pendakian:</label>
-        <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian') }}" required>
+    {{-- ESTIMASI --}}
+    <label>Estimasi Waktu Pendakian:</label>
+    <input type="text" name="estimasi_pendakian" value="{{ old('estimasi_pendakian') }}" required>
 
-        <label>Latitude:</label>
-        <input type="text" name="latitude" value="{{ old('latitude', '-6.5908') }}">
+    {{-- KOORDINAT --}}
+    <label>Latitude:</label>
+    <input type="text" name="latitude" value="{{ old('latitude') }}">
 
-        <label>Longitude:</label>
-        <input type="text" name="longitude" value="{{ old('longitude', '107.2206') }}">
+    <label>Longitude:</label>
+    <input type="text" name="longitude" value="{{ old('longitude') }}">
 
-        <label>Foto Gunung:</label>
-        <input type="file" name="foto">
+    {{-- FOTO UTAMA --}}
+    <label>Foto Gunung (utama):</label>
+    <input type="file" name="foto">
 
-        <label>Foto View 1:</label>
-        <input type="file" name="foto_view1">
+    {{-- FOTO DETAIL (untuk halaman show) --}}
+    <label>Foto Detail (untuk halaman detail gunung):</label>
+    <input type="file" name="foto_detail">
 
-        <label>Foto View 2:</label>
-        <input type="file" name="foto_view2">
+    {{-- FOTO VIEW GALERI 1–5 --}}
+    <label>Foto View 1:</label>
+    <input type="file" name="foto_view1">
 
-        <label>Foto View 3:</label>
-        <input type="file" name="foto_view3">
+    <label>Foto View 2:</label>
+    <input type="file" name="foto_view2">
 
-        <label>Foto View 4:</label>
-        <input type="file" name="foto_view4">
+    <label>Foto View 3:</label>
+    <input type="file" name="foto_view3">
 
-        <label>Foto View 5:</label>
-        <input type="file" name="foto_view5">
+    <label>Foto View 4:</label>
+    <input type="file" name="foto_view4">
 
-        <label class="flex items-center gap-2">
-            <input type="checkbox" name="is_popular" value="1" {{ isset($gunung) && $gunung->is_popular ? 'checked' : '' }}>
-            Populer
-        </label>
+    <label>Foto View 5:</label>
+    <input type="file" name="foto_view5">
 
+    {{-- POPULER --}}
+    <label style="display:flex; align-items:center; gap:6px; margin-top:15px;">
+        <input type="checkbox" name="is_popular" value="1">
+        Tandai sebagai Gunung Populer
+    </label>
 
+    {{-- BUTTON --}}
+    <div class="button-group">
+        <button type="submit">Simpan</button>
+        <a href="{{ route('admin.gunung.index') }}">
+            <button type="button">Kembali</button>
+        </a>
+    </div>
 
-        <div class="button-group">
-            <button type="submit">Simpan</button>
-            <a href="{{ route('admin.gunung.index') }}"><button type="button">Kembali</button></a>
-        </div>
-    </form>
+</form>
+
 </body>
 </html>

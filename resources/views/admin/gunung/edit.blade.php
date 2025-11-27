@@ -95,6 +95,16 @@
                 <img src="{{ asset('storage/'.$gunung->foto) }}" width="150">
             </div>
         @endif
+        
+        <div class="mb-3">
+            <label class="form-label">Foto Detail</label>
+            <input type="file" name="foto_detail" class="form-control">
+
+            @if(isset($gunung) && $gunung->foto_detail)
+                <img src="{{ asset('storage/' . $gunung->foto_detail) }}" width="150" class="mt-2">
+            @endif
+        </div>
+
 
         <!-- 5 Foto View -->
         @foreach(range(1,5) as $i)

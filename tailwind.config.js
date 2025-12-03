@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+      sans: ['"Zalando Sans"', '"TikTok Sans"', 'sans-serif'],
       },
       colors: {
         alturaBlue: '#1E3A8A',    
